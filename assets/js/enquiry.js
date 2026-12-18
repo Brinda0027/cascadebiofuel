@@ -37,15 +37,17 @@
     var fd = new FormData(form);
     var subject = (fd.get("subject") || "").toString().trim();
     var data = new FormData();
-    data.append("_subject", "Website enquiry: " + (subject || "New message"));
+    data.append("_subject", "Website enquiry (" + (fd.get("service") || "General") + "): " + (subject || "New message"));
     data.append("_template", "table");
     data.append("_captcha", "false");
     data.append("_replyto", (fd.get("email") || "").toString());
+    data.append("Enquiring about", fd.get("service") || "");
     data.append("Name", fd.get("name") || "");
     data.append("Email", fd.get("email") || "");
     data.append("Phone", fd.get("phone_full") || fd.get("phone") || "");
     data.append("Company", fd.get("company") || "");
     data.append("Location", fd.get("location") || "");
+    data.append("Approx. quantity per month", fd.get("quantity") || "Not given");
     data.append("Subject", subject);
     data.append("Message", fd.get("message") || "");
     data.append("Consent to be contacted", fd.get("consent") ? "Yes" : "No");
