@@ -93,7 +93,21 @@
     if (d > 150) el.setAttribute("data-aos-delay", "150");
   });
 
-  function init() { initMagnetic(); initProcessLine(); initTilt(); initServicePage(); }
+  /* ---------- WhatsApp chat button (all pages) ---------- */
+  var WHATSAPP_NUMBER = "919746074641";   // country code + number, digits only
+  function initWhatsApp() {
+    if (document.querySelector(".wa-float")) return;
+    var msg = "Hello Cascade Biofuels, I would like to know more about your services.";
+    var a = document.createElement("a");
+    a.className = "wa-float";
+    a.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+    a.target = "_blank"; a.rel = "noopener";
+    a.setAttribute("aria-label", "Chat with us on WhatsApp");
+    a.innerHTML = '<span class="wa-btn"><i class="bi bi-whatsapp" aria-hidden="true"></i></span><span class="wa-label">Chat with us</span>';
+    document.body.appendChild(a);
+  }
+
+  function init() { initWhatsApp(); initMagnetic(); initProcessLine(); initTilt(); initServicePage(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
