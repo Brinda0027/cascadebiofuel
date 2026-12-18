@@ -235,7 +235,7 @@
 }
 body.service-page:not(.scrolled) .mobile-nav-toggle { color: #fff; }
 body.service-page.mobile-nav-active .mobile-nav-toggle { color: #0f2a3d; }
-body.service-page:not(.scrolled) .header .logo img { background: #fff; border-radius: 10px; padding: 4px 8px; }
+body.service-page:not(.scrolled) .header .logo > div { background: #fff; border-radius: 10px; padding: 4px 8px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
 
 /* ---------- 3D model in the service banner ---------- */
 .svc-3d {
@@ -254,3 +254,12 @@ body.service-page:not(.scrolled) .header .logo img { background: #fff; border-ra
 html { scroll-behavior: auto !important; }          /* menu links use a fast scripted scroll instead */
 section.light-background:not(.hero), .footer.light-background { animation: none !important; }  /* was repainting big gradients every frame */
 [data-aos] { transition-duration: .45s !important; }
+
+/* ---------- Header logo: sized by CSS from the first paint (no jump while scripts load) ---------- */
+.header .logo > div { width: auto !important; height: auto !important; line-height: 0; }
+.header .logo img { height: 62px !important; width: auto !important; max-width: none !important; max-height: none !important; }
+.scrolled .header .logo img { height: 50px !important; }
+@media (max-width: 575px) {
+  .header .logo img { height: 50px !important; }
+  .scrolled .header .logo img { height: 44px !important; }
+}
