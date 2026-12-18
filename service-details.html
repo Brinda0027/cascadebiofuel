@@ -101,6 +101,7 @@
     <!-- Banner -->
     <section class="svc-hero">
       <div class="svc-hero__bg" style="background-image: url('assets/img/web/plastic.jpg');"></div>
+      <div class="svc-3d" data-model="bottle"></div>
       <div class="container">
         <ol class="svc-crumbs">
           <li><a href="index.html">Home</a></li>
@@ -303,6 +304,8 @@
   <script src="assets/js/main.js"></script>
   <script src="assets/js/professional.js"></script>
   <script src="assets/js/motion3d.js"></script>
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+  <script type="module" src="assets/js/svc3d.js"></script>
   <script>document.querySelectorAll('.js-year').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
 
 </body>
