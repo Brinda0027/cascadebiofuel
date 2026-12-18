@@ -301,3 +301,26 @@ section.light-background:not(.hero), .footer.light-background { animation: none 
 .legal ul { padding-left: 1.2rem; }
 .legal li { margin-bottom: 8px; }
 .legal a, .form-consent a { color: var(--accent-color); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- Home: make service cards obviously clickable ---------- */
+.services .service-item { cursor: pointer; }
+.services .service-item .img { position: relative; }
+.services .service-item .img-link { display: block; position: relative; }
+.services .service-item .img-cue {
+  position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 1.1rem; color: #0f2a3d;
+  background: rgba(255,255,255,.92); box-shadow: 0 6px 16px rgba(0,0,0,.2);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), background .3s, color .3s;
+}
+.services .service-item:hover .img-cue { transform: rotate(45deg) scale(1.08); background: var(--accent-color); color: #fff; }
+.services .service-item .svc-more {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 14px;
+  padding: 10px 20px; border-radius: 50px;
+  font: 600 .9rem/1 var(--heading-font); color: #fff; background: var(--brand-gradient);
+  box-shadow: 0 4px 0 #23733a, 0 10px 20px rgba(30,136,229,.22);
+  transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s;
+}
+.services .service-item .svc-more i { transition: transform .3s; }
+.services .service-item:hover .svc-more { transform: translateY(-2px); box-shadow: 0 6px 0 #23733a, 0 14px 26px rgba(30,136,229,.3); }
+.services .service-item:hover .svc-more i { transform: translateX(4px); }
+.services .service-item .details { padding-bottom: 28px; }
