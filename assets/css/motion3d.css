@@ -1,0 +1,216 @@
+/*==============================================================
+# Cascade Biofuels - motion & 3D layer
+# 3D hero, intro animations, 3D buttons, "How it works" process
+==============================================================*/
+
+/* ---------- Hero: 3D canvas over a softened photo ---------- */
+.hero { overflow: hidden; isolation: isolate; }
+.hero .hero-photo { filter: saturate(.85); }
+.hero::before {
+  background:
+    radial-gradient(60% 50% at 50% 42%, rgba(255,255,255,.82), rgba(255,255,255,.55) 60%, rgba(255,255,255,.35)),
+    linear-gradient(180deg, rgba(243,248,245,.25) 0%, rgba(243,248,245,.1) 60%, var(--background-color) 100%) !important;
+}
+.hero-3d {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 2; pointer-events: none;
+  opacity: 0; transition: opacity 1.2s ease;
+}
+.hero-3d.is-ready { opacity: 1; }
+.hero .container.hero-copy { z-index: 3; margin-top: -9vh; }
+
+/* small label above the title */
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 18px; margin-bottom: 22px; border-radius: 50px;
+  font: 600 .78rem/1 var(--heading-font); letter-spacing: 1.6px; text-transform: uppercase;
+  color: var(--heading-color);
+  background: rgba(255,255,255,.7);
+  border: 1px solid rgba(15,42,61,.08);
+  box-shadow: 0 6px 20px rgba(15,42,61,.08);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.hero-eyebrow .dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--brand-green);
+  box-shadow: 0 0 0 0 rgba(63,163,77,.6); animation: livePulse 2s ease-out infinite;
+}
+@keyframes livePulse { to { box-shadow: 0 0 0 10px rgba(63,163,77,0); } }
+
+/* title: words rise in, then a light sweep runs across them */
+.hero h2.hero-title { perspective: 800px; }
+.hero h2.hero-title span {
+  display: inline-block;
+  color: transparent !important;
+  -webkit-background-clip: text; background-clip: text;
+  background-size: 250% 100%;
+  text-shadow: none !important;
+  filter: drop-shadow(0 6px 14px rgba(15,42,61,.16));
+  animation: heroWordIn 1s cubic-bezier(.2,.8,.2,1) var(--d, 0ms) both,
+             titleSheen 7s ease-in-out calc(var(--d, 0ms) + 1.4s) infinite;
+}
+.hero h2.hero-title .w-blue  { background-image: linear-gradient(100deg, #1e88e5 0%, #1e88e5 40%, #9fd0ff 50%, #1e88e5 60%, #1565c0 100%); }
+.hero h2.hero-title .w-green { background-image: linear-gradient(100deg, #3fa34d 0%, #3fa34d 40%, #b9f0bf 50%, #3fa34d 60%, #2e7d32 100%); }
+@keyframes titleSheen { 0%, 70% { background-position: 100% 0; } 100% { background-position: -50% 0; } }
+@keyframes heroWordIn {
+  from { opacity: 0; transform: translateY(40px) rotateX(-70deg); filter: blur(8px); }
+  to   { opacity: 1; transform: none; filter: drop-shadow(0 6px 14px rgba(15,42,61,.16)); }
+}
+
+/* everything else in the hero fades up in sequence
+   (overrides the old "static hero" rule in professional.css) */
+#hero .hero-anim:not(.hero-title span) {
+  animation: heroFadeUp .9s cubic-bezier(.2,.8,.2,1) var(--d, 0ms) both !important;
+}
+@keyframes heroFadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 3D buttons ---------- */
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 30px; }
+.btn-3d {
+  --lift: 0px;
+  position: relative; display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 30px; border-radius: 14px;
+  font: 600 1rem/1 var(--heading-font); letter-spacing: .3px;
+  text-decoration: none; overflow: hidden;
+  transform: translate3d(var(--mx, 0), calc(var(--my, 0px) - var(--lift)), 0);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, background .3s ease;
+}
+.btn-3d i { transition: transform .3s ease; }
+.btn-3d:hover { --lift: 3px; }
+.btn-3d:hover i { transform: translateX(4px); }
+.btn-3d:active { --lift: -2px; transition-duration: .08s; }
+.btn-3d--primary {
+  color: #fff; background: var(--brand-gradient);
+  box-shadow: 0 5px 0 #23733a, 0 14px 30px rgba(30,136,229,.28);
+}
+.btn-3d--primary:hover { color: #fff; box-shadow: 0 8px 0 #23733a, 0 22px 40px rgba(30,136,229,.32); }
+.btn-3d--primary:active { box-shadow: 0 1px 0 #23733a, 0 6px 14px rgba(30,136,229,.25); }
+.btn-3d--primary::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+  background: linear-gradient(110deg, transparent, rgba(255,255,255,.5), transparent);
+  transform: skewX(-20deg); animation: btnShine 5s ease-in-out 2s infinite;
+}
+.btn-3d--glass {
+  color: var(--heading-color);
+  background: rgba(255,255,255,.72);
+  border: 1px solid rgba(15,42,61,.1);
+  box-shadow: 0 5px 0 rgba(15,42,61,.12), 0 14px 30px rgba(15,42,61,.1);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.btn-3d--glass:hover { color: var(--accent-color); background: #fff; box-shadow: 0 8px 0 rgba(15,42,61,.12), 0 22px 40px rgba(15,42,61,.14); }
+.btn-3d--glass:active { box-shadow: 0 1px 0 rgba(15,42,61,.12), 0 6px 14px rgba(15,42,61,.1); }
+
+/* ---------- Scroll cue ---------- */
+.scroll-cue { position: absolute; left: 50%; bottom: 28px; z-index: 3; margin-left: -13px; }
+.scroll-cue .mouse {
+  display: block; width: 26px; height: 42px; border-radius: 14px;
+  border: 2px solid rgba(15,42,61,.45); position: relative;
+}
+.scroll-cue .wheel {
+  position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px;
+  border-radius: 2px; background: var(--brand-green);
+  animation: wheel 1.8s ease-in-out infinite;
+}
+@keyframes wheel { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
+
+/* ---------- How it works ---------- */
+.process .process-track { position: relative; perspective: 1200px; }
+.process-line {
+  position: absolute; left: 12.5%; right: 12.5%; top: 44px; width: 75%; height: 20px;
+  overflow: visible; pointer-events: none; z-index: 2;
+}
+.process-line path { fill: none; stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.process-line .line-bg { stroke: rgba(15,42,61,.12); }
+.process-line .line-fg { stroke: url(#procGrad); stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--progress, 0)); }
+
+.process-steps {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px;
+}
+.process-step {
+  position: relative; text-align: center;
+  padding: 120px 22px 28px; border-radius: 20px;
+  background: rgba(255,255,255,.75);
+  border: 1px solid rgba(15,42,61,.06);
+  box-shadow: var(--card-shadow);
+  opacity: 0; transform: translateY(60px) rotateX(18deg) scale(.95);
+  transition: opacity .8s ease calc(var(--i) * 160ms),
+              transform 1s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 160ms),
+              box-shadow .35s ease;
+}
+.process.in-view .process-step { opacity: 1; transform: none; }
+.process-step:hover { box-shadow: var(--card-shadow-hover); }
+.process-step h3 { font-size: 1.25rem; margin: 6px 0 10px; color: var(--heading-color); }
+.process-step p { margin: 0; font-size: .97rem; }
+.step-num {
+  font: 700 .8rem/1 var(--heading-font); letter-spacing: 2px;
+  background: var(--brand-gradient); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* the floating 3D icon block that sits on the line */
+.step-cube {
+  --c1: #2b93ec; --c2: #1565c0; --side: #0d4f99;
+  position: absolute; left: 50%; top: 22px; width: 64px; height: 64px; margin-left: -32px;
+  z-index: 3;
+  transform: perspective(420px) rotateX(16deg) rotateY(-22deg);
+  animation: cubeFloat 5s ease-in-out calc(var(--i) * -1.2s) infinite;
+  transition: transform .6s cubic-bezier(.2,.8,.2,1);
+}
+.process-step:hover .step-cube { animation-play-state: paused; transform: perspective(420px) rotateX(4deg) rotateY(14deg) translateY(-6px) scale(1.06); }
+.step-cube .face {
+  position: absolute; inset: 0; border-radius: 16px;
+  display: grid; place-items: center; color: #fff; font-size: 1.7rem;
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+  /* stacked hard shadows = extruded block */
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.35),
+    1px 1px 0 var(--side), 2px 2px 0 var(--side), 3px 3px 0 var(--side),
+    4px 4px 0 var(--side), 5px 5px 0 var(--side), 6px 6px 0 var(--side),
+    10px 22px 26px rgba(15,42,61,.25);
+}
+.process-step:nth-child(2) .step-cube { --c1: #ffb066; --c2: #f57c00; --side: #b35a00; }
+.process-step:nth-child(3) .step-cube,
+.process-step:nth-child(4) .step-cube { --c1: #55c065; --c2: #2e7d32; --side: #1f5c23; }
+.process-step:nth-child(2) .face i { animation: flicker 1.6s ease-in-out infinite; }
+@keyframes flicker { 0%,100% { transform: scale(1); } 40% { transform: scale(1.12) rotate(-4deg); } 70% { transform: scale(.96) rotate(3deg); } }
+@keyframes cubeFloat {
+  0%, 100% { transform: perspective(420px) rotateX(16deg) rotateY(-22deg) translateY(0); }
+  50%      { transform: perspective(420px) rotateX(10deg) rotateY(-10deg) translateY(-8px); }
+}
+
+/* glowing spark that rides along the line */
+.process-spark {
+  position: absolute; top: 54px; left: calc(12.5% + 75% * var(--progress, 0));
+  width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; z-index: 2;
+  background: #fff; box-shadow: 0 0 0 4px rgba(255,154,60,.35), 0 0 18px 6px rgba(255,154,60,.55);
+  opacity: min(1, calc(var(--progress, 0) * 6));
+  pointer-events: none;
+}
+@media (max-width: 991px) { .process-spark { display: none; } }
+
+.step-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.step-chips span {
+  padding: 6px 12px; border-radius: 50px; font-size: .82rem; font-weight: 600;
+  color: var(--accent-color); background: color-mix(in srgb, var(--brand-green), transparent 88%);
+}
+
+@media (max-width: 991px) {
+  .process-steps { grid-template-columns: repeat(2, 1fr); }
+  .process-line { display: none; }
+}
+@media (max-width: 575px) {
+  .process-steps { grid-template-columns: 1fr; }
+  .hero .container.hero-copy { margin-top: -14vh; }
+  .hero-eyebrow { font-size: .68rem; letter-spacing: 1px; }
+  .hero-ctas { gap: 10px; margin-top: 22px; }
+  .btn-3d { padding: 12px 16px; font-size: .9rem; gap: 6px; }
+  .scroll-cue { display: none; }
+}
+
+/* ---------- Respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero h2.hero-title span, #hero .hero-anim, .step-cube, .scroll-cue .wheel,
+  .btn-3d--primary::after, .hero-eyebrow .dot, .process-step:nth-child(2) .face i { animation: none !important; }
+  .process-step { opacity: 1; transform: none; transition: none; }
+  .process-spark { display: none; }
+  .process-line .line-fg { stroke-dashoffset: 0; }
+}

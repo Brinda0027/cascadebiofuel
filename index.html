@@ -28,6 +28,7 @@
   <link href="assets/css/main.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/css/intlTelInput.css" rel="stylesheet">
   <link href="assets/css/professional.css" rel="stylesheet">
+  <link href="assets/css/motion3d.css" rel="stylesheet">
 
   <!-- =======================================================
   * Template Name: Dewi
@@ -71,6 +72,7 @@
           <li><a href="#hero" style="color: #000000;" class="active">Home</a></li>
           <li><a href="#about" style="color: #000000;">About</a></li>
           <li><a href="#services" style="color: #000000;">Services</a></li>
+          <li><a href="#process" style="color: #000000;">Process</a></li>
           <!-- <li><a href="#portfolio">Portfolio</a></li> -->
           <li><a href="#team" style="color: #000000;">Team</a></li>
           <!-- <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
@@ -106,22 +108,27 @@
     <!-- Hero Section -->
     <section id="hero" class="hero section light-background">
 
-      <img src="assets/img/web/hero-fuel-tanks-2400.jpg" srcset="assets/img/web/hero-fuel-tanks-1280.jpg 1280w, assets/img/web/hero-fuel-tanks-2400.jpg 2400w" sizes="100vw" alt="Fuel storage tanks under a clear blue sky" fetchpriority="high" decoding="async" data-aos="fade-in">
+      <img src="assets/img/web/hero-fuel-tanks-2400.jpg" srcset="assets/img/web/hero-fuel-tanks-1280.jpg 1280w, assets/img/web/hero-fuel-tanks-2400.jpg 2400w" sizes="100vw" alt="Fuel storage tanks under a clear blue sky" fetchpriority="high" decoding="async" class="hero-photo">
 
-      <div class="container d-flex flex-column align-items-center">
-        <!-- <h2 data-aos="fade-up" data-aos-delay="100">CASCADE BIOFUELS PRIVATE LIMITED</h2> -->
-         <h2 data-aos="fade-up" data-aos-delay="100" style="font-weight: 700; text-align: center;">
-         <span style="color: #2196F3;">CASCADE</span> 
-         <span style="color: #4CAF50;">BIOFUELS</span> 
-          <span style="color: #2196F3;">PRIVATE </span>
-          <span style="color: #4CAF50;">LIMITED</span> 
+      <div class="container d-flex flex-column align-items-center hero-copy">
+        <span class="hero-eyebrow hero-anim" style="--d:0ms"><span class="dot"></span> Waste-to-fuel pyrolysis &middot; Kerala, India</span>
+        <h2 class="hero-title" style="font-weight: 700; text-align: center;">
+          <span class="w-blue hero-anim" style="--d:120ms">CASCADE</span>
+          <span class="w-green hero-anim" style="--d:220ms">BIOFUELS</span>
+          <span class="w-blue hero-anim" style="--d:320ms">PRIVATE</span>
+          <span class="w-green hero-anim" style="--d:420ms">LIMITED</span>
         </h2>
 
-        <i data-aos="fade-up" data-aos-delay="200">"Powering Sustainability, Fueling the Future"</i>
-        <div class="d-flex mt-4" data-aos="fade-up" data-aos-delay="300">
-          <!-- <a href="#about" class="btn-get-started">Get Started</a> -->
-          <!-- <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" class="glightbox btn-watch-video d-flex align-items-center"><i class="bi bi-play-circle"></i><span>Watch Video</span></a> -->        </div>
+        <i class="hero-anim" style="--d:600ms">"Powering Sustainability, Fueling the Future"</i>
+        <div class="hero-ctas hero-anim" style="--d:780ms">
+          <a href="#services" class="btn-3d btn-3d--primary magnetic"><span>Explore Services</span> <i class="bi bi-arrow-right"></i></a>
+          <a href="#enquiry" class="btn-3d btn-3d--glass magnetic"><span>Send an Enquiry</span></a>
+        </div>
       </div>
+
+      <a href="#about" class="scroll-cue hero-anim" style="--d:1100ms" aria-label="Scroll to About">
+        <span class="mouse"><span class="wheel"></span></span>
+      </a>
 
     </section><!-- /Hero Section -->
    
@@ -393,6 +400,59 @@
       </div>
 
     </section><!-- /Services Section -->
+
+    <!-- How It Works Section -->
+    <section id="process" class="process section light-background">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>How It Works</h2>
+        <p>From waste to fuel</p>
+      </div>
+
+      <div class="container">
+        <div class="process-track">
+          <svg class="process-line" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="procGrad" gradientUnits="userSpaceOnUse" x1="0" x2="1000" y1="0" y2="0">
+                <stop offset="0" stop-color="#1e88e5"/><stop offset=".5" stop-color="#ff9a3c"/><stop offset="1" stop-color="#3fa34d"/>
+              </linearGradient>
+            </defs>
+            <path class="line-bg" d="M0 10 H1000"/>
+            <path class="line-fg" d="M0 10 H1000" pathLength="1"/>
+          </svg>
+          <span class="process-spark" aria-hidden="true"></span>
+
+          <ol class="process-steps">
+            <li class="process-step" style="--i:0">
+              <div class="step-cube" aria-hidden="true"><span class="face"><i class="bi bi-recycle"></i></span></div>
+              <span class="step-num">01</span>
+              <h3>Collect</h3>
+              <p>Plastic and tyre waste is collected and sorted.</p>
+            </li>
+            <li class="process-step" style="--i:1">
+              <div class="step-cube" aria-hidden="true"><span class="face"><i class="bi bi-fire"></i></span></div>
+              <span class="step-num">02</span>
+              <h3>Pyrolysis</h3>
+              <p>The waste is heated in a sealed reactor without oxygen, so it breaks down instead of burning.</p>
+            </li>
+            <li class="process-step" style="--i:2">
+              <div class="step-cube" aria-hidden="true"><span class="face"><i class="bi bi-droplet-half"></i></span></div>
+              <span class="step-num">03</span>
+              <h3>Condense</h3>
+              <p>The hot vapours are cooled and condensed into fuel oil.</p>
+            </li>
+            <li class="process-step" style="--i:3">
+              <div class="step-cube" aria-hidden="true"><span class="face"><i class="bi bi-box-seam"></i></span></div>
+              <span class="step-num">04</span>
+              <h3>Recover</h3>
+              <p>Every output is put to use:</p>
+              <div class="step-chips">
+                <span>Fuel oil</span><span>Carbon black</span><span>Uncondensed gas</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section><!-- /How It Works Section -->
     <!-- Team Section -->
     <section id="team" class="team section light-background">
 
@@ -715,6 +775,9 @@
   <script src="assets/js/main.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/js/intlTelInput.min.js"></script>
   <script src="assets/js/professional.js"></script>
+  <script src="assets/js/motion3d.js"></script>
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" } }</script>
+  <script type="module" src="assets/js/hero3d.js"></script>
 
 </body>
 
