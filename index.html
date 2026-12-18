@@ -670,8 +670,8 @@
 </section>
 <!-- ======= END FUTURE OUTLOOK SECTION ======= -->
 
-    <!-- Contact Section (info + enquiry form) -->
-    <section id="contact" class="contact section">
+    <!-- Contact Section (info + enquiry form + map) -->
+    <section id="contact" class="contact section cx">
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
@@ -679,120 +679,137 @@
         <p>Get in Touch</p>
       </div><!-- End Section Title -->
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
+      <div class="container">
+        <div class="cx-shell" data-aos="fade-up">
 
-        <div class="row gy-4">
+          <!-- Left: contact panel -->
+          <aside class="cx-panel">
+            <span class="cx-eyebrow">Talk to our team</span>
+            <h3>Let's turn your waste into value</h3>
+            <p class="cx-lead">Tell us about your plastic or tyre waste and our team will get back to you.</p>
 
-          <!-- Contact details + map -->
-          <div class="col-lg-5 contact-side">
-            <div class="row gy-3 contact-cards">
+            <ul class="cx-list">
+              <li>
+                <span class="cx-ic"><i class="bi bi-telephone"></i></span>
+                <div><small>Call us</small><a href="tel:+919746074641">+91 97460 74641</a></div>
+              </li>
+              <li>
+                <span class="cx-ic cx-ic--wa"><i class="bi bi-whatsapp"></i></span>
+                <div><small>WhatsApp</small><a href="https://wa.me/919746074641?text=Hello%20Cascade%20Biofuels%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener">Chat with us</a></div>
+              </li>
+              <li>
+                <span class="cx-ic"><i class="bi bi-envelope"></i></span>
+                <div><small>Email</small><a href="mailto:cascadebiofuels@gmail.com">cascadebiofuels@gmail.com</a></div>
+              </li>
+              <li>
+                <span class="cx-ic"><i class="bi bi-geo-alt"></i></span>
+                <div><small>Office</small><span>Mavelithara, Paliakkara, Thiruvalla Market Jn., Pathanamthitta - Thiruvalla, Kerala, India - 689101</span></div>
+              </li>
+            </ul>
 
-              <div class="col-12">
-                <div class="info-item" data-aos="fade-up" data-aos-delay="200">
-                  <i class="bi bi-geo-alt"></i>
-                  <h3>Address</h3>
-                  <p>Cascade Biofuels Pvt Ltd </p>
-                  <p> Mavelithara, Paliakkara, Thiruvalla Market Jn. </p>
-                  <p> Pathanamthitta - Thiruvalla, Kerala, India - 689101 </p>
-                </div>
-              </div><!-- End Info Item -->
+            <div class="cx-services">
+              <small>We handle</small>
+              <div><span><i class="bi bi-p-circle"></i> Plastic waste</span><span><i class="bi bi-sign-intersection-t"></i> Tyre waste</span></div>
+            </div>
+          </aside>
 
-              <div class="col-md-6 col-lg-12">
-                <div class="info-item" data-aos="fade-up" data-aos-delay="300">
-                  <i class="bi bi-telephone"></i>
-                  <h3>Call Us</h3>
-                  <p> +91 97460 74641 </p>
-                </div>
-              </div><!-- End Info Item -->
-
-              <div class="col-md-6 col-lg-12">
-                <div class="info-item" data-aos="fade-up" data-aos-delay="400">
-                  <i class="bi bi-envelope"></i>
-                  <h3>Email Us</h3>
-                  <p> cascadebiofuels@gmail.com </p>
-                </div>
-              </div><!-- End Info Item -->
-
+          <!-- Right: enquiry form -->
+          <div class="cx-form" id="enquiry">
+            <div class="cx-form-head">
+              <h3>Send an enquiry</h3>
+              <span>Fields marked <b>*</b> are required</span>
             </div>
 
-            <!-- Google Map -->
-            <div class="map-card" data-aos="fade-up" data-aos-delay="450">
-              <iframe
-                src="https://maps.google.com/maps?q=Cascade%20Biofuels%20Pvt%20Ltd%2C%20Mavelithara%2C%20Paliakkara%2C%20Thiruvalla%20Market%20Jn.%2C%20Thiruvalla%2C%20Kerala%20689101&t=m&z=16&output=embed"
-                title="Cascade Biofuels Pvt Ltd location on Google Maps"
-                loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-              <a class="map-directions" target="_blank" rel="noopener"
-                 href="https://www.google.com/maps/dir/?api=1&destination=Mavelithara%2C%20Paliakkara%2C%20Thiruvalla%20Market%20Jn.%2C%20Thiruvalla%2C%20Kerala%20689101">
-                <i class="bi bi-sign-turn-right"></i> Get Directions
-              </a>
-            </div><!-- End Google Map -->
+            <form action="https://formsubmit.co/cascadebiofuels@gmail.com" method="post" class="php-email-form" novalidate>
+              <!-- spam trap: hidden from people, bots fill it in -->
+              <div class="hp-field" aria-hidden="true">
+                <label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+              </div>
+
+              <fieldset class="cx-choice">
+                <legend>I'm enquiring about</legend>
+                <label><input type="radio" name="service" value="Plastic waste" checked><span><i class="bi bi-p-circle"></i> Plastic waste</span></label>
+                <label><input type="radio" name="service" value="Tyre waste"><span><i class="bi bi-sign-intersection-t"></i> Tyre waste</span></label>
+                <label><input type="radio" name="service" value="Other"><span><i class="bi bi-chat-dots"></i> Something else</span></label>
+              </fieldset>
+
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="cx-label" for="f-name">Full name <b>*</b></label>
+                  <input type="text" id="f-name" name="name" class="form-control" maxlength="60" placeholder="Your name" autocomplete="name" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="cx-label" for="f-email">Email <b>*</b></label>
+                  <input type="email" id="f-email" class="form-control" name="email" maxlength="100" placeholder="name@company.com" autocomplete="email" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="cx-label" for="contact-phone">Phone <b>*</b></label>
+                  <input type="tel" id="contact-phone" class="form-control" name="phone" maxlength="20" inputmode="tel" placeholder="98765 43210" autocomplete="tel" required>
+                  <input type="hidden" name="phone_full" id="contact-phone-full">
+                </div>
+                <div class="col-md-6">
+                  <label class="cx-label" for="f-company">Company</label>
+                  <input type="text" id="f-company" class="form-control" name="company" maxlength="100" placeholder="Company or organisation" autocomplete="organization">
+                </div>
+                <div class="col-md-6">
+                  <label class="cx-label" for="f-location">City / location</label>
+                  <input type="text" id="f-location" class="form-control" name="location" maxlength="80" placeholder="Kochi, Kerala" autocomplete="address-level2">
+                </div>
+                <div class="col-md-6">
+                  <label class="cx-label" for="f-qty">Approx. quantity per month</label>
+                  <select id="f-qty" class="form-select" name="quantity">
+                    <option value="">Select (optional)</option>
+                    <option>Under 1 tonne</option>
+                    <option>1 to 10 tonnes</option>
+                    <option>10 to 50 tonnes</option>
+                    <option>More than 50 tonnes</option>
+                    <option>Not sure</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="cx-label" for="f-subject">Subject <b>*</b></label>
+                  <input type="text" id="f-subject" class="form-control" name="subject" maxlength="120" placeholder="Disposal of waste tyres" required>
+                </div>
+                <div class="col-12">
+                  <label class="cx-label" for="f-message">Message <b>*</b></label>
+                  <textarea id="f-message" class="form-control" name="message" rows="4" placeholder="Tell us what kind of waste you have, how much, and where it is." required></textarea>
+                </div>
+                <div class="col-12">
+                  <label class="form-consent">
+                    <input type="checkbox" name="consent" value="yes" required>
+                    <span>I agree to be contacted by Cascade Biofuels regarding my enquiry, as described in our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+                  </label>
+                </div>
+                <div class="col-12">
+                  <div class="loading">Sending…</div>
+                  <div class="error-message"></div>
+                  <div class="sent-message"><i class="bi bi-check-circle-fill"></i> Thank you! Your enquiry has been sent. We will get back to you soon.</div>
+                  <button type="submit" class="cx-submit"><span>Send enquiry</span> <i class="bi bi-send"></i></button>
+                  <p class="cx-note"><i class="bi bi-shield-lock"></i> Your details are only used to reply to your enquiry.</p>
+                </div>
+              </div>
+            </form>
           </div>
-
-          <!-- Enquiry form -->
-          <div class="col-lg-7" id="enquiry">
-            <div class="enquiry-card">
-              <h3 class="enquiry-title">Send an Enquiry</h3>
-              <form action="https://formsubmit.co/cascadebiofuels@gmail.com" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
-                <!-- spam trap: hidden from people, bots fill it in -->
-                <div class="hp-field" aria-hidden="true">
-                  <label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-                </div>
-
-                <div class="row gy-4">
-
-                  <div class="col-md-6">
-                    <input type="text" name="name" class="form-control" maxlength="60" placeholder="Your Name" aria-label="Your Name" autocomplete="name" required="">
-                  </div>
-
-                  <div class="col-md-6 ">
-                    <input type="email" class="form-control" name="email" maxlength="100" placeholder="Your Email" aria-label="Your Email" autocomplete="email" required="">
-                  </div>
-
-                  <div class="col-md-6">
-                    <input type="tel" id="contact-phone" class="form-control" name="phone" maxlength="20" inputmode="tel" placeholder="Phone Number" aria-label="Phone Number" autocomplete="tel" required="">
-                    <input type="hidden" name="phone_full" id="contact-phone-full">
-                  </div>
-
-                  <div class="col-md-6">
-                    <input type="text" class="form-control" name="company" maxlength="100" placeholder="Company / Organization" aria-label="Company or Organization" autocomplete="organization">
-                  </div>
-
-                  <div class="col-md-12">
-                    <input type="text" class="form-control" name="location" maxlength="80" placeholder="City / Location" aria-label="City or Location" autocomplete="address-level2">
-                  </div>
-
-                  <div class="col-md-12">
-                    <input type="text" class="form-control" name="subject" maxlength="120" placeholder="Subject" aria-label="Subject" required="">
-                  </div>
-
-                  <div class="col-md-12">
-                    <textarea class="form-control" name="message" rows="4" placeholder="Message" aria-label="Message" required=""></textarea>
-                  </div>
-
-                  <div class="col-md-12">
-                    <label class="form-consent">
-                      <input type="checkbox" name="consent" value="yes" required="">
-                      <span>I agree to be contacted by Cascade Biofuels regarding my enquiry, as described in our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
-                    </label>
-                  </div>
-
-                  <div class="col-md-12 text-center">
-                    <div class="loading">Loading</div>
-                    <div class="error-message"></div>
-                    <div class="sent-message">Thank you! Your enquiry has been sent. We will get back to you soon.</div>
-
-                    <button type="submit">Send Message</button>
-                  </div>
-
-                </div>
-              </form>
-            </div>
-          </div><!-- End Enquiry form -->
-
-
-
         </div>
 
+        <!-- Map -->
+        <div class="cx-map" data-aos="fade-up">
+          <iframe
+            src="https://maps.google.com/maps?q=Cascade%20Biofuels%20Pvt%20Ltd%2C%20Mavelithara%2C%20Paliakkara%2C%20Thiruvalla%20Market%20Jn.%2C%20Thiruvalla%2C%20Kerala%20689101&t=m&z=15&output=embed"
+            title="Cascade Biofuels Pvt Ltd location on Google Maps"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <div class="cx-map-card">
+            <span class="cx-pin"><i class="bi bi-geo-alt-fill"></i></span>
+            <div>
+              <h4>Visit our office</h4>
+              <p>Mavelithara, Paliakkara, Thiruvalla Market Jn.,<br>Pathanamthitta - Thiruvalla, Kerala 689101</p>
+              <div class="cx-map-actions">
+                <a class="cx-btn cx-btn--primary" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Mavelithara%2C%20Paliakkara%2C%20Thiruvalla%20Market%20Jn.%2C%20Thiruvalla%2C%20Kerala%20689101"><i class="bi bi-sign-turn-right"></i> Get directions</a>
+                <a class="cx-btn" href="tel:+919746074641"><i class="bi bi-telephone"></i> Call</a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
     </section><!-- /Contact Section -->
