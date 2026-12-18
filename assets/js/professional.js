@@ -42,9 +42,36 @@
     var target = document.getElementById(hash.slice(1));
     if (!target) return;
     e.preventDefault();
-    target.scrollIntoView({ behavior: "smooth", block: "start" }); // respects scroll-margin-top
+    quickJump(target);
     if (location.hash) history.replaceState(null, "", location.pathname + location.search);
   });
+
+  /* Show a section's content straight away (skip its entrance animations) */
+  function revealNow(section) {
+    section.classList.add("in-view");
+    section.querySelectorAll("[data-aos]").forEach(function (el) { el.classList.add("aos-animate"); });
+    section.querySelectorAll(".reveal-item").forEach(function (el) { el.classList.add("is-visible"); });
+  }
+
+  /* Fast scroll: at most ~0.55s whatever the distance, instead of a long smooth glide */
+  function quickJump(target) {
+    var section = target.closest("section") || target;
+    revealNow(section);
+    var margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    var to = Math.max(0, target.getBoundingClientRect().top + window.scrollY - margin);
+    var from = window.scrollY, dist = to - from;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || Math.abs(dist) < 2) { window.scrollTo(0, to); return; }
+    var dur = Math.min(550, 250 + Math.abs(dist) * 0.06), start = null;
+    function ease(t) { return 1 - Math.pow(1 - t, 3); }
+    function step(now) {
+      if (start === null) start = now;
+      var t = Math.min((now - start) / dur, 1);
+      window.scrollTo(0, from + dist * ease(t));
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
 
   /* ---------- Scroll progress bar ---------- */
   var bar = document.createElement("div");

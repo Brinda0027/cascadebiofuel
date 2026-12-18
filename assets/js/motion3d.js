@@ -87,6 +87,12 @@
     update();
   }
 
+  /* entrance animations: keep delays short so sections don't feel slow */
+  document.querySelectorAll("[data-aos-delay]").forEach(function (el) {
+    var d = parseInt(el.getAttribute("data-aos-delay"), 10) || 0;
+    if (d > 150) el.setAttribute("data-aos-delay", "150");
+  });
+
   function init() { initMagnetic(); initProcessLine(); initTilt(); initServicePage(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

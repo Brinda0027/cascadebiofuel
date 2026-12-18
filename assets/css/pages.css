@@ -249,3 +249,8 @@ body.service-page:not(.scrolled) .header .logo img { background: #fff; border-ra
 .svc-hero .container { z-index: 1; }
 @media (max-width: 1199px) { .svc-3d { width: 50%; } .svc-3d.is-ready { opacity: .35; } }
 @media (max-width: 575px) { .svc-3d { display: none; } }
+
+/* ---------- Speed ---------- */
+html { scroll-behavior: auto !important; }          /* menu links use a fast scripted scroll instead */
+section.light-background:not(.hero), .footer.light-background { animation: none !important; }  /* was repainting big gradients every frame */
+[data-aos] { transition-duration: .45s !important; }
