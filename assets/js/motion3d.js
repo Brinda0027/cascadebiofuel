@@ -45,7 +45,49 @@
     update();
   }
 
-  function init() { initMagnetic(); initProcessLine(); }
+  /* ---------- Generic 3D tilt for [data-tilt] ---------- */
+  function initTilt() {
+    if (reduceMotion || !canHover) return;
+    document.querySelectorAll("[data-tilt]").forEach(function (el) {
+      el.addEventListener("mousemove", function (e) {
+        var r = el.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        el.style.transform = "perspective(1000px) rotateY(" + ((px - .5) * 10).toFixed(2) + "deg) rotateX(" + ((.5 - py) * 8).toFixed(2) + "deg) scale(1.02)";
+        el.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
+        el.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+      });
+      el.addEventListener("mouseleave", function () { el.style.transform = ""; });
+    });
+  }
+
+  /* ---------- Service pages: banner parallax + timeline progress ---------- */
+  function initServicePage() {
+    var bg = document.querySelector(".svc-hero__bg");
+    var steps = document.querySelector(".svc-steps");
+    if (!bg && !steps) return;
+    var items = steps ? steps.querySelectorAll("li") : [];
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var vh = window.innerHeight;
+      if (bg && !reduceMotion) bg.style.setProperty("--parallax", (window.scrollY * 0.3).toFixed(1));
+      if (steps) {
+        var r = steps.getBoundingClientRect();
+        var p = reduceMotion ? 1 : Math.max(0, Math.min(1, (vh * 0.75 - r.top) / r.height));
+        steps.style.setProperty("--progress", p.toFixed(3));
+        items.forEach(function (li) {
+          var lr = li.getBoundingClientRect();
+          li.classList.toggle("is-on", reduceMotion || lr.top + 24 < vh * 0.75);
+        });
+      }
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    document.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+  }
+
+  function init() { initMagnetic(); initProcessLine(); initTilt(); initServicePage(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
