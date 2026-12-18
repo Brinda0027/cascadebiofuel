@@ -35,7 +35,7 @@ function makeTyre() {
   }
   prof.push(new THREE.Vector2(R_IN, W * 0.82));
   prof.reverse();
-  const body = new THREE.Mesh(new THREE.LatheGeometry(prof, 128), rubber);
+  const body = new THREE.Mesh(new THREE.LatheGeometry(prof, 96), rubber);
   group.add(body);
 
   // sidewall ribs (raised rings)
@@ -121,9 +121,11 @@ function makeBottle() {
   ].map(([x, y]) => new THREE.Vector2(x, y));
   const bottleGeo = new THREE.LatheGeometry(new THREE.SplineCurve(pts).getPoints(80), 96);
   bottleGeo.computeVertexNormals();
+  // see-through look without "transmission" (which re-draws the scene every frame)
   const plastic = new THREE.MeshPhysicalMaterial({
-    color: 0xbfe6ff, roughness: 0.06, metalness: 0, transmission: 1, thickness: 0.35, ior: 1.45,
-    transparent: true, opacity: 1, clearcoat: 1, clearcoatRoughness: 0.05, side: THREE.DoubleSide,
+    color: 0x7fc4f2, roughness: 0.02, metalness: 0.1, transparent: true, opacity: 0.32,
+    clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.4, specularIntensity: 1,
+    side: THREE.DoubleSide, depthWrite: false,
   });
   const bottle = new THREE.Mesh(bottleGeo, plastic);
   wrap.add(bottle);
@@ -158,7 +160,7 @@ function init(kind) {
   host.appendChild(canvas);
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;

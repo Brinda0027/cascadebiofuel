@@ -248,6 +248,7 @@ body.service-page:not(.scrolled) .header .logo > div { background: #fff; border-
 .svc-3d canvas { width: 100%; height: 100%; display: block; }
 .svc-hero .container { z-index: 1; }
 @media (max-width: 1199px) { .svc-3d { width: 50%; } .svc-3d.is-ready { opacity: .35; } }
+@media (max-width: 991px) { .svc-3d { display: none; } }
 @media (max-width: 575px) { .svc-3d { display: none; } }
 
 /* ---------- Speed ---------- */

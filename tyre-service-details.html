@@ -26,13 +26,11 @@
 
   <link rel="preload" as="image" href="assets/img/web/tyre.jpg" fetchpriority="high">
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
 
   <!-- Site CSS -->
   <link href="assets/css/main.css" rel="stylesheet">
@@ -304,17 +302,25 @@
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
 
   <!-- Site JS -->
   <script src="assets/js/main.js"></script>
   <script src="assets/js/professional.js"></script>
   <script src="assets/js/motion3d.js"></script>
-  <script type="module" async src="assets/js/svc3d.js"></script>
+  <script>
+    /* 3D model: load after the page has appeared, only on larger screens */
+    (function () {
+      function go() {
+        if (window.innerWidth < 992) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (navigator.connection && navigator.connection.saveData) return;
+        var s = document.createElement("script"); s.type = "module"; s.src = "assets/js/svc3d.js";
+        document.body.appendChild(s);
+      }
+      function later() { if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 2500 }); else setTimeout(go, 1200); }
+      if (document.readyState === "complete") later(); else window.addEventListener("load", later);
+    })();
+  </script>
   <script>document.querySelectorAll('.js-year').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
 
 </body>

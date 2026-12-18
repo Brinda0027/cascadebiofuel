@@ -105,19 +105,20 @@
   /**
    * Initiate glightbox
    */
-  const glightbox = GLightbox({
+  const glightbox = (typeof GLightbox === 'function') ? GLightbox({
     selector: '.glightbox'
-  });
+  }) : null;
 
   /**
    * Initiate Pure Counter
    */
-  new PureCounter();
+  if (typeof PureCounter === 'function') new PureCounter();
 
   /**
    * Init swiper sliders
    */
   function initSwiper() {
+    if (typeof Swiper !== 'function') return;
     document.querySelectorAll(".init-swiper").forEach(function(swiperElement) {
       let config = JSON.parse(
         swiperElement.querySelector(".swiper-config").innerHTML.trim()
